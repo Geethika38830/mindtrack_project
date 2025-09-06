@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MindTrack - Sentiment Analyzer</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>🌐 MindTrack</h1>
+        <p>Analyze sentiment of social content. Build healthier digital habits.</p>
+
+        <p>👤 Logged in as: <b>{{ user }}</b> | <a href="{{ url_for('logout') }}">Logout</a></p>
+
+        <form method="POST">
+            <textarea name="text" placeholder="Write your text here..." rows="5"></textarea>
+            <button type="submit">✨ Analyze</button>
+        </form>
+
+        {% if error %}
+            <p class="error">{{ error }}</p>
+        {% endif %}
+
+        {% if sentiment %}
+        <div class="result-card">
+            <p style="color: {% if sentiment=='POSITIVE' %}green{% elif sentiment=='NEGATIVE' %}red{% else %}gray{% endif %}; font-weight:bold;">
+                Sentiment: {{ sentiment }}
+            </p>
+            <p>Score: {{ score }}%</p>
+            <p>Suggestion: {{ suggestion }}</p>
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>
